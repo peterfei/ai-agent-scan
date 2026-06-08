@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // mcp-server.js — 元编程入口: 自动发现 scripts/ 下所有自描述模块并注册为 MCP 工具
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'

@@ -2,12 +2,40 @@
   "name": "ai-agent-scan",
   "version": "1.0.0",
   "type": "module",
-  "description": "AI 驱动的安全漏洞扫描器 (MCP Server)",
+  "description": "AI 驱动的 MCP 安全扫描器 - SAST 引擎 / 依赖审计 / 密钥检测 / 全量扫描",
   "main": "mcp-server.js",
+  "bin": {
+    "ai-agent-scan": "./mcp-server.js",
+    "ai-agent-scan-setup": "./scripts/setup.js"
+  },
+  "files": [
+    "mcp-server.js",
+    "scripts/*.js",
+    "rules/**/*.json",
+    "shared/*.js",
+    "package.json"
+  ],
   "scripts": {
     "start": "node mcp-server.js",
-    "test": "node --experimental-vm-modules node_modules/.bin/jest"
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "setup": "node scripts/setup.js"
   },
+  "keywords": [
+    "mcp",
+    "security",
+    "sast",
+    "static-analysis",
+    "secret-detection",
+    "vulnerability-scanner",
+    "devsecops",
+    "claude"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/peterfei/ai-agent-scan.git"
+  },
+  "homepage": "https://github.com/peterfei/ai-agent-scan",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.24.0",
     "@babel/parser": "^7.24.0",

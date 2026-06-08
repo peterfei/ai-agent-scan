@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const SCRIPTS_DIR = join(__dirname, '..', 'scripts')
-const moduleFiles = readdirSync(SCRIPTS_DIR).filter(f => f.endsWith('.js'))
+const moduleFiles = readdirSync(SCRIPTS_DIR).filter(f => f.endsWith('.js') && f !== 'setup.js')
 
 describe('自描述模块契约', () => {
   // 逐个模块加载
