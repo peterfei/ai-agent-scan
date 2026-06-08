@@ -11,13 +11,14 @@
   "files": [
     "mcp-server.js",
     "scripts/*.js",
-    "rules/**/*.json",
     "shared/*.js",
+    "rules/**/*.json",
+    "SKILL.md",
     "package.json"
   ],
   "scripts": {
     "start": "node mcp-server.js",
-    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --testPathPattern='/test/'",
     "setup": "node scripts/setup.js",
     "postinstall": "node scripts/postinstall.js"
   },

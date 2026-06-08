@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// scripts/postinstall.js — 安装后提示（仅全局安装时显示）
+// scripts/postinstall.js — 安装后自动部署 skill + 提示（仅全局安装时执行）
 import { fileURLToPath } from 'url'
+import { deploySkill } from '../shared/skill.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const isDirectRun = process.argv[1] && (
@@ -14,6 +15,8 @@ if (isDirectRun) {
     console.log('')
     console.log('  ' + '='.repeat(50))
     console.log('  ai-agent-scan 安装成功!')
+    console.log('')
+    deploySkill()
     console.log('')
     console.log('  注册 MCP 服务器:')
     console.log('    claude mcp add ai-agent-scan -s user -- npx ai-agent-scan')
