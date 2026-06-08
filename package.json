@@ -18,7 +18,8 @@
   "scripts": {
     "start": "node mcp-server.js",
     "test": "node --experimental-vm-modules node_modules/.bin/jest",
-    "setup": "node scripts/setup.js"
+    "setup": "node scripts/setup.js",
+    "postinstall": "node scripts/postinstall.js"
   },
   "keywords": [
     "mcp",

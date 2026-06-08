@@ -9,7 +9,7 @@ const SCRIPTS_DIR = join(__dirname, '..', 'scripts')
 describe('MCP 自动发现注册', () => {
   test('mcp-server.js 应能导入并注册所有模块', async () => {
     // 模拟 mcp-server.js 的注册逻辑，排除非模块脚本
-    const scriptFiles = readdirSync(SCRIPTS_DIR).filter(f => f.endsWith('.js') && f !== 'setup.js')
+    const scriptFiles = readdirSync(SCRIPTS_DIR).filter(f => f.endsWith('.js') && f !== 'setup.js' && f !== 'postinstall.js')
     const registered = []
 
     for (const file of scriptFiles) {
@@ -46,7 +46,7 @@ describe('MCP 自动发现注册', () => {
   })
 
   test('所有注册的工具名应唯一', async () => {
-    const scriptFiles = readdirSync(SCRIPTS_DIR).filter(f => f.endsWith('.js') && f !== 'setup.js')
+    const scriptFiles = readdirSync(SCRIPTS_DIR).filter(f => f.endsWith('.js') && f !== 'setup.js' && f !== 'postinstall.js')
     const names = []
 
     for (const file of scriptFiles) {
