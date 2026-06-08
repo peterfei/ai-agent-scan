@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ai-agent-scan.dev/schemas/rule-v1.json",
+  "ruleId": "AI-CMD-001",
+  "name": "命令注入",
+  "severity": "critical",
+  "cvss": 8.8,
+  "confidence": "high",
+  "category": "sast",
+  "languages": ["javascript", "typescript", "python", "java", "go"],
+  "detection": {
+    "type": "dataflow",
+    "sources": ["req.body", "req.query", "req.params", "userInput", "request.body", "ctx.query"],
+    "sanitizers": ["execFile", "spawn", "shellEscape", "sanitize"],
+    "sinks": ["exec(", "execSync(", "system(", "popen(", "subprocess.run", "shell=True"]
+  },
+  "description": "用户输入未经清理直接拼接到系统命令中。攻击者可通过构造特殊字符执行任意系统命令，获取服务器控制权。",
+  "risk": "攻击者可利用该漏洞在服务器上执行任意命令，可能导致完全的服务接管、数据泄露、横向移动。在容器环境中可升级为集群级别的安全事件。",
+  "remediation": "使用 execFile/spawn 替代 exec，避免 shell 执行，或对输入进行严格的白名单校验",
+  "fix": {
+    "type": "avoid_shell",
+    "examples": {
+      "javascript": "const { spawn } = require('child_process'); spawn('ls', ['-la', filePath])",
+      "python": "import subprocess; subprocess.run(['ls', '-la', file_path])"
+    }
+  },
+  "message": "用户输入拼接到系统命令，存在命令注入风险",
+  "cwe": "CWE-78",
+  "owasp": "A03:2021",
+  "references": [
+    "https://owasp.org/www-community/attacks/Command_Injection",
+    "https://cwe.mitre.org/data/definitions/78.html"
+  ]
+}

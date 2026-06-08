@@ -1,0 +1,20 @@
+{
+  "name": "ai-agent-scan",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI 驱动的安全漏洞扫描器 (MCP Server)",
+  "main": "mcp-server.js",
+  "scripts": {
+    "start": "node mcp-server.js",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "@babel/parser": "^7.24.0",
+    "@babel/traverse": "^7.24.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

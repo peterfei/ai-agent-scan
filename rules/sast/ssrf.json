@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ai-agent-scan.dev/schemas/rule-v1.json",
+  "ruleId": "AI-SSRF-001",
+  "name": "SSRF (服务器端请求伪造)",
+  "severity": "high",
+  "cvss": 8.6,
+  "confidence": "high",
+  "category": "sast",
+  "languages": ["javascript", "typescript", "python", "go", "java"],
+  "detection": {
+    "type": "dataflow",
+    "sources": ["req.query.url", "req.body.url", "userInput", "req.params.url", "ctx.query.url"],
+    "sanitizers": ["isValidUrl", "allowedDomains", "URLValidator", "isInternal", "validateUrl"],
+    "sinks": ["fetch(", "axios.get", "http.get", "request.get", "got(", "node-fetch"]
+  },
+  "description": "用户可控的 URL 未经域名白名单校验直接传入 HTTP 请求函数。攻击者可构造恶意 URL 访问内网服务（如 AWS metadata、数据库、Redis），导致敏感信息泄露或横向移动。",
+  "risk": "攻击者可利用 SSRF 访问云厂商 metadata 服务（169.254.169.254）获取临时凭证，或扫描内网端口探测服务。在云原生架构中，SSRF 通常可升级为集群级别的横向移动。",
+  "remediation": "对用户输入的 URL 进行域名白名单校验，禁止访问内网 IP 段",
+  "fix": {
+    "type": "url_validation",
+    "examples": {
+      "javascript": "const ALLOWED = new Set(['api.trusted.com']); const url = new URL(input); if (!ALLOWED.has(url.hostname)) throw Error('denied')",
+      "python": "from urllib.parse import urlparse; allowed = {'api.trusted.com'}; url = urlparse(input); assert url.hostname in allowed"
+    }
+  },
+  "message": "用户可控 URL 直接传入 HTTP 请求，存在 SSRF 风险",
+  "cwe": "CWE-918",
+  "owasp": "A10:2021",
+  "references": [
+    "https://owasp.org/www-community/attacks/Server_Side_Request_Forgery",
+    "https://cwe.mitre.org/data/definitions/918.html"
+  ]
+}

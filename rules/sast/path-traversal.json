@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ai-agent-scan.dev/schemas/rule-v1.json",
+  "ruleId": "AI-PATH-001",
+  "name": "路径遍历",
+  "severity": "high",
+  "cvss": 7.3,
+  "confidence": "high",
+  "category": "sast",
+  "languages": ["javascript", "typescript", "python", "java", "go"],
+  "detection": {
+    "type": "dataflow",
+    "sources": ["req.params.file", "req.query.path", "req.body.path", "userInput"],
+    "sanitizers": ["path.resolve", "path.join", "resolvePath", "sanitizePath", "basename"],
+    "sinks": ["readFileSync", "readFile(", "createReadStream", "writeFileSync", "writeFile("]
+  },
+  "description": "用户输入的文件路径未经规范化检查直接用于文件读写。攻击者可构造 ../ 等路径穿越字符访问任意文件。",
+  "risk": "攻击者可读取 /etc/passwd、/.env、/etc/ssh/sshd_config 等敏感文件，或覆盖关键配置文件导致服务不可用。",
+  "remediation": "对用户输入进行路径规范化，验证结果在允许的根目录内",
+  "fix": {
+    "type": "path_validation",
+    "examples": {
+      "javascript": "const path = require('path'); const safePath = path.resolve('/allowed/dir', userInput); if (!safePath.startsWith('/allowed/dir')) throw Error('invalid path')",
+      "python": "import os; safe_path = os.path.abspath(os.path.join('/allowed/dir', user_input)); assert safe_path.startswith('/allowed/dir')"
+    }
+  },
+  "message": "用户输入的文件路径未经校验直接用于文件操作",
+  "cwe": "CWE-22",
+  "owasp": "A01:2021",
+  "references": [
+    "https://owasp.org/www-community/attacks/Path_Traversal",
+    "https://cwe.mitre.org/data/definitions/22.html"
+  ]
+}

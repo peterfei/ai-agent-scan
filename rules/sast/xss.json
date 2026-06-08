@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ai-agent-scan.dev/schemas/rule-v1.json",
+  "ruleId": "AI-XSS-001",
+  "name": "反射型 XSS",
+  "severity": "high",
+  "cvss": 7.4,
+  "confidence": "high",
+  "category": "sast",
+  "languages": ["javascript", "typescript", "python"],
+  "detection": {
+    "type": "dataflow",
+    "sources": ["req.query", "req.body", "userInput", "location.search", "document.URL", "window.location"],
+    "sanitizers": ["escapeHtml", "sanitizeHtml", "DOMPurify", "encodeURI", "textContent"],
+    "sinks": ["innerHTML", "document.write", "dangerouslySetInnerHTML", "v-html", "React.createElement"]
+  },
+  "description": "用户输入未经转义直接渲染到 HTML 中。攻击者可注入恶意脚本，在受害者浏览器中执行任意代码，窃取 Cookie/Token 或执行钓鱼攻击。",
+  "risk": "攻击者可窃取用户会话凭证，以受害者身份执行操作。在管理后台场景中，XSS 可升级为权限提升攻击，影响全部管理员账号。",
+  "remediation": "使用 textContent 替代 innerHTML，或使用 DOMPurify 等库对 HTML 进行消毒",
+  "fix": {
+    "type": "avoid_dangerous_html",
+    "examples": {
+      "javascript": "element.textContent = userInput; // 安全\n// 或\nimport DOMPurify from 'dompurify'; element.innerHTML = DOMPurify.sanitize(userInput)",
+      "react": "<div>{userInput}</div>  // React 默认转义，安全"
+    }
+  },
+  "message": "用户输入未经转义直接渲染到 HTML，存在 XSS 风险",
+  "cwe": "CWE-79",
+  "owasp": "A03:2021",
+  "references": [
+    "https://owasp.org/www-community/attacks/xss/",
+    "https://cwe.mitre.org/data/definitions/79.html"
+  ]
+}

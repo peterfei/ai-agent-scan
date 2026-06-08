@@ -1,0 +1,12 @@
+[
+  {
+    "ruleId": "AI-SQL-001",
+    "name": "SQL 注入",
+    "severity": "critical",
+    "cvss": 9.1,
+    "category": "sast",
+    "cwe": "CWE-89",
+    "owasp": "A03:2021",
+    "location": { "file": "test.js", "line": 5 }
+  }
+]

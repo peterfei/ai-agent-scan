@@ -1,0 +1,34 @@
+{
+  "$schema": "https://ai-agent-scan.dev/schemas/rule-v1.json",
+  "ruleId": "AI-SQL-001",
+  "name": "SQL 注入",
+  "severity": "critical",
+  "cvss": 9.1,
+  "confidence": "high",
+  "category": "sast",
+  "languages": ["javascript", "typescript", "python", "java", "go"],
+  "detection": {
+    "type": "dataflow",
+    "sources": ["req.body", "req.query", "req.params", "userInput", "request.body", "ctx.query"],
+    "sanitizers": ["escapeSql", "parameterize", "query.bind", "PreparedStatement", "placeholder"],
+    "sinks": ["db.query", "db.execute", "cursor.execute", "connection.query", "pool.query", "sequelize.query", "query.exec"]
+  },
+  "description": "用户输入未经任何清理直接拼接到 SQL 查询字符串中。攻击者可通过构造特殊输入执行任意 SQL 命令，导致数据泄露、篡改或删除。",
+  "risk": "攻击者可利用该漏洞绕过认证，获取所有用户数据。在用户量 10 万以上的系统中，预计影响范围涉及全部用户记录，并可能导致 GDPR/等保合规违规。",
+  "remediation": "使用参数化查询替代字符串拼接",
+  "fix": {
+    "type": "parameterized_query",
+    "examples": {
+      "javascript": "db.query('SELECT * FROM users WHERE id = ?', [userId])",
+      "python": "cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))",
+      "java": "PreparedStatement stmt = conn.prepareStatement('SELECT * FROM users WHERE id = ?'); stmt.setString(1, userId);"
+    }
+  },
+  "message": "用户输入直接拼接到 SQL 查询，存在 SQL 注入风险",
+  "cwe": "CWE-89",
+  "owasp": "A03:2021",
+  "references": [
+    "https://owasp.org/www-community/attacks/SQL_Injection",
+    "https://cwe.mitre.org/data/definitions/89.html"
+  ]
+}

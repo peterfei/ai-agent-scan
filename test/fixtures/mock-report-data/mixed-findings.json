@@ -1,0 +1,32 @@
+[
+  {
+    "ruleId": "AI-SQL-001",
+    "name": "SQL 注入",
+    "severity": "critical",
+    "cvss": 9.1,
+    "category": "sast",
+    "cwe": "CWE-89",
+    "owasp": "A03:2021",
+    "location": { "file": "users.js", "line": 45 }
+  },
+  {
+    "ruleId": "AI-XSS-001",
+    "name": "反射型 XSS",
+    "severity": "high",
+    "cvss": 7.4,
+    "category": "sast",
+    "cwe": "CWE-79",
+    "owasp": "A03:2021",
+    "location": { "file": "comments.js", "line": 22 }
+  },
+  {
+    "ruleId": "AI-SSRF-001",
+    "name": "SSRF",
+    "severity": "high",
+    "cvss": 8.6,
+    "category": "sast",
+    "cwe": "CWE-918",
+    "owasp": "A10:2021",
+    "location": { "file": "proxy.js", "line": 10 }
+  }
+]
